@@ -1,5 +1,5 @@
-import React, {useState, useEffect} from "react";
-import { useParams, useNavigate} from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import Sidebar from "../../Sidebar/Sidebar";
 import styles from "./VariantDetails.module.css"
 import IGVViewer from "./IGVViewer";
@@ -15,22 +15,22 @@ function VariantDetails() {
 
     useEffect(() => {
         if (!token) {
-          navigate("../../../login");
+            navigate("../../../login");
         }
     }, [token, navigate]);
-    
-        if (!token) {
-          return null;
-        }
+
+    if (!token) {
+        return null;
+    }
 
     const [data, setData] = useState({});
 
     useEffect(() => {
         async function fetchVariantDetails() {
             try {
-                const response = await api.get(`http://localhost:8080/variants/${variant}`);
+                const response = await api.api_platform.get(`http://localhost:8080/variants/${variant}`);
                 setData(response.data);
-                
+
             } catch (error) {
                 console.log(error);
             }
@@ -41,24 +41,25 @@ function VariantDetails() {
     const [isCollapsed, setIsCollapsed] = useState(true);
 
     return (
-            data["gene"] && (
-                <div className={styles.dashboard}>
-                    <Sidebar 
-                        isCollapsed={isCollapsed} 
-                        setIsCollapsed={setIsCollapsed} />
+        data["gene"] && (
+            <div className={styles.dashboard}>
+                <Sidebar
+                    isCollapsed={isCollapsed}
+                    setIsCollapsed={setIsCollapsed} />
 
-                    <div className={styles.contentWrapper}>
-                        <h2 className={styles.browserTitle}>Publications</h2>
-                        <Table data={(data.publications || []).map(pub => ({ publications: pub }))} />
-                        <h2 className={styles.browserTitle}>Genome Browser</h2>
-                        <IGVViewer
-                            locus={data["gene"]}
-                            key={data["gene"]}
-                            className={styles.igvBrowser}
-                        />
-                    </div>
+                <div className={styles.contentWrapper}>
+                    <h2 className={styles.browserTitle}>Publications</h2>
+                    <Table data={(data.publications || []).map(pub => ({ publications: pub }))} />
+                    <h2 className={styles.browserTitle}>Genome Browser</h2>
+                    <IGVViewer
+                        locus={data["gene"]}
+                        key={data["gene"]}
+                        className={styles.igvBrowser}
+                    />
                 </div>
-            )
-        )}   
+            </div>
+        )
+    )
+}
 
 export default VariantDetails;
