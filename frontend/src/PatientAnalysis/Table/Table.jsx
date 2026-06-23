@@ -18,7 +18,7 @@ function Table({ id }) {
   useEffect(() => {
     async function fetchSubjects() {
       try {
-        const response = await api.get(`http://localhost:8080/subjects/${id}`);
+        const response = await api.api_platform.get(`http://localhost:8080/subjects/${id}`);
         setData(response.data.variants);
       } catch (error) {
         setData([]);

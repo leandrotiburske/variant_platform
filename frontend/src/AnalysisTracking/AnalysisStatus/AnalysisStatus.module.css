@@ -1,0 +1,9 @@
+.analysisStatusPage {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.table-wrapper {
+    width: 100%;
+}

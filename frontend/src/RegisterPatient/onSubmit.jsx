@@ -7,7 +7,7 @@ async function onSubmit({ form, setForm }) {
     };
 
     try {
-        const response = await api.post("http://localhost:8080/subjects", formData);
+        const response = await api.api_platform.post("http://localhost:8080/subjects", formData);
         setForm((prevValues) => ({
             ...prevValues,
             patientRegistered: true

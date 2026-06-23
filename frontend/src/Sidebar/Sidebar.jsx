@@ -11,10 +11,10 @@ import {
 } from "react-icons/fa"
 import { BsClipboard2DataFill } from "react-icons/bs"
 import { MdLogout } from "react-icons/md"
-import {IoSettingsSharp} from "react-icons/io5"
+import { IoSettingsSharp } from "react-icons/io5"
 import styles from "./Sidebar.module.css"
 
-function Sidebar({isCollapsed, setIsCollapsed}) {
+function Sidebar({ isCollapsed, setIsCollapsed }) {
 
   const navigate = useNavigate();
 
@@ -40,37 +40,43 @@ function Sidebar({isCollapsed, setIsCollapsed}) {
       <div className={`${styles["nav-links"]} ${isCollapsed ? styles.collapsed : styles.notCollapsed}`}>
         <div>
           <Link className={styles.link} to="../home" title="Home">
-            <FaHome className={styles.sidebarIcon}/>
+            <FaHome className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Home</p>}
           </Link>
         </div>
         <div>
           <Link className={styles.link} to="../patients" title="Patients">
-            <FaUserFriends className={styles.sidebarIcon}/>
+            <FaUserFriends className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Patients</p>}
           </Link>
         </div>
         <div>
           <Link className={styles.link} to="../register-patient" title="Register Patient">
-            <FaUserPlus className={styles.sidebarIcon}/>
+            <FaUserPlus className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Register Patient</p>}
           </Link>
         </div>
         <div>
-          <Link className={styles.link} to="." title="Submit Analysis">
-            <BsClipboard2DataFill className={styles.sidebarIcon}/>
+          <Link className={styles.link} to="../submit-analysis" title="Submit Analysis">
+            <BsClipboard2DataFill className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Submit Analysis</p>}
           </Link>
         </div>
         <div>
+          <Link className={styles.link} to="../analysis-tracking" title="Analysis Tracking">
+            <BsClipboard2DataFill className={styles.sidebarIcon} />
+            {isCollapsed ? null : <p>Analysis Tracking</p>}
+          </Link>
+        </div>
+        <div>
           <Link className={styles.link} to="." title="Settings">
-            <IoSettingsSharp className={styles.sidebarIcon}/>
+            <IoSettingsSharp className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Settings</p>}
           </Link>
         </div>
         <div>
           <Link className={styles.link} to="../login" onClick={() => logout(navigate)} title="Logout">
-            <MdLogout className={styles.sidebarIcon}/>
+            <MdLogout className={styles.sidebarIcon} />
             {isCollapsed ? null : <p>Logout</p>}
           </Link>
         </div>

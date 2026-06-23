@@ -16,7 +16,7 @@ function Table() {
   useEffect(() => {
     async function fetchSubjects() {
       try {
-        const response = await api.get("http://localhost:8080/subjects");
+        const response = await api.api_platform.get("http://localhost:8080/subjects");
         setData(response.data.subjects);
       } catch (error) {
         setData([]);
@@ -24,11 +24,12 @@ function Table() {
     }
 
     fetchSubjects();
-  }, []);  
+  }, []);
 
   const columns = React.useMemo(
     () => [
-      { accessorKey: "id",
+      {
+        accessorKey: "id",
         header: "Patient ID",
       },
       {
@@ -65,9 +66,9 @@ function Table() {
                 {header.isPlaceholder
                   ? null
                   : flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
+                    header.column.columnDef.header,
+                    header.getContext()
+                  )}
               </th>
             ))}
           </tr>

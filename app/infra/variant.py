@@ -49,11 +49,11 @@ class Variant(Base):
     __tablename__ = "variants"
 
     id = Column(Integer, primary_key=True)
-    chromosome = Column(SqlEnum(ChromosomeEnum), index=True, nullable=False)
-    position = Column(Integer, index=True, nullable=False)
-    reference = Column(String, index=True, nullable=False)
-    alternative = Column(String, index=True, nullable=False)
-    gene = Column(String, index=True, nullable=False)
+    chromosome = Column(SqlEnum(ChromosomeEnum), index=True, nullable=True)
+    position = Column(Integer, index=True, nullable=True)
+    reference = Column(String, index=True, nullable=True)
+    alternative = Column(String, index=True, nullable=True)
+    gene = Column(String, index=True, nullable=True)
 
     classification = Column(SqlEnum(ClassificationEnum), index=True, nullable=True)
     phenotypes = Column(ARRAY(String), index=True, nullable=True)
