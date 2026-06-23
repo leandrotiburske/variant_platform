@@ -10,6 +10,7 @@ function SubmitAnalysis() {
     const [form, setForm] = useState({
         patientName: "",
         patientID: "",
+        sex: "",
         fastq1: "",
         fastq2: "",
         analysisSubmitted: false,
@@ -44,6 +45,7 @@ function SubmitAnalysis() {
                                 setForm({
                                     patientName: "",
                                     patientID: "",
+                                    sex: "",
                                     fastq1: "",
                                     fastq2: "",
                                     analysisSubmitted: false,
@@ -76,6 +78,13 @@ function SubmitAnalysis() {
                             autoComplete="off"
                             onChange={handleChange}
                             name="patientID">
+                        </input>
+                        <input
+                            type="text"
+                            placeholder="Sex"
+                            autoComplete="off"
+                            onChange={handleChange}
+                            name="sex">
                         </input>
                         <input
                             type="text"

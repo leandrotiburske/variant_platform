@@ -9,6 +9,7 @@ import PatientAnalysis from "./PatientAnalysis/PatientAnalysis.jsx"
 import VariantDetails from "./PatientAnalysis/VariantDetails/VariantDetails.jsx"
 import SubmitAnalysis from "./SubmitAnalysis/SubmitAnalysis.jsx"
 import AnalysisTracking from "./AnalysisTracking/AnalysisTracking.jsx"
+import AnalysisStatus from "./AnalysisTracking/AnalysisStatus/AnalysisStatus.jsx"
 
 function App() {
     return (
@@ -22,6 +23,7 @@ function App() {
             <Route path="/patients/:subject_id/analysis/:variant" element={<VariantDetails />} />
             <Route path="/submit-analysis" element={<SubmitAnalysis />} />
             <Route path="/analysis-tracking" element={<AnalysisTracking />} />
+            <Route path="/analysis-tracking/:subject_id" element={<AnalysisStatus />} />
         </Routes>
     )
 }

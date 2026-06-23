@@ -16,7 +16,6 @@ router = APIRouter(prefix="/variants", tags=["variants"])
 async def create_new_variant(
     variant: VariantCreate,
     db: session = Depends(current_session),
-    current_user: Account = Depends(get_current_account),
 ):
     """
     Create a new variant.

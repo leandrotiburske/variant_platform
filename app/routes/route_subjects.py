@@ -88,7 +88,6 @@ async def add_variant(
     subject_id: int,
     variant_id: int,
     db: session = Depends(current_session),
-    current_user: Account = Depends(get_current_account),
 ):
     try:
         subject = add_variant_to_subject(

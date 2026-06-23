@@ -10,7 +10,7 @@ class VariantCreate(BaseModel):
     position: int
     reference: str
     alternative: str
-    gene: str
+    gene: Optional[str] = None
     classification: Optional[ClassificationEnum] = None
     phenotypes: Optional[List[str]] = None
     external_id: Optional[str] = None
